@@ -82,7 +82,7 @@ section { padding: clamp(80px, 11vw, 130px) 0; }
 h2 { font: 700 clamp(2.4rem, 4.8vw, 4rem)/.95 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0 0 16px; text-wrap: balance; }
 h3 { margin: 0; }
 .sub { color: var(--soft); max-width: 58ch; margin: 0 0 44px; }
-.loading { color: var(--soft); }
+.loading { color: var(--soft); padding: 20px 22px; }
 
 /* About: Aim / Methods / Fig. 1 */
 .poster { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 40px; border-top: 1.5px solid var(--ink); padding-top: 24px; margin-top: 32px; }
