@@ -1,0 +1,3 @@
+-- Applied to Supabase project hovig-portfolio (cbihvguvsvzakhlpgaow) as migration "portfolio_schema".
+-- Public content: anon read-only. contact_messages: anon insert-only (no read), honeypot must be empty.
+-- See the migration history in the Supabase dashboard for the exact applied SQL.

@@ -1,0 +1,11 @@
+[build]
+  publish = "."
+  # Writes config.js from Netlify env vars (publishable key only).
+  command = "printf 'export const SUPABASE_URL = \"%s\";\nexport const SUPABASE_KEY = \"%s\";\n' \"$SUPABASE_URL\" \"$SUPABASE_PUBLISHABLE_KEY\" > config.js"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hovig Melkonyants · Biomedical Engineer</title>
+<meta name="description" content="Hovig Melkonyants is a biomedical engineering student at UTS building toward a career in bionics: implants, biosignals, embedded devices and lab testing.">
+<meta property="og:title" content="Hovig Melkonyants · Biomedical Engineer">
+<meta property="og:description" content="Biomedical engineering student at UTS building toward bionics. 18 projects across implants, biosignals and embedded devices.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0e0d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="mark" href="#top" aria-label="Hovig Melkonyants, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="/favicon.svg#m"/></svg>
+      <span>Hovig Melkonyants</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-enter>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow mono">Biomedical Engineering (Hons) · UTS · Sydney</p>
+      <h1>Hovig Melkonyants</h1>
+      <p class="lede">Biomedical engineer in training, building toward <em>bionics</em>: implants that carry load, sensors that read the body, and the firmware between them.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See the projects</a>
+        <a class="btn btn-ghost" href="mailto:hovigmelk@gmail.com">Email Hovig</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/hovig-melkonyants" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="monitor" aria-label="Summary readout">
+      <div class="monitor-top mono"><span>LEAD II</span><span>25 mm/s</span><span class="live">● LIVE</span></div>
+      <svg class="trace" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true">
+        <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".5"/></pattern></defs>
+        <rect class="grid" width="600" height="160" fill="url(#grid)"/>
+        <path class="beat" pathLength="1" d="M0 100 H60 l8 -6 8 6 H100 l6 8 8 -78 8 92 6 -22 H170 q14 -16 28 0 H300 l8 -6 8 6 H340 l6 8 8 -78 8 92 6 -22 H410 q14 -16 28 0 H600"/>
+      </svg>
+      <dl class="vitals">
+        <div><dt class="mono">Projects</dt><dd data-count="projects">18</dd></div>
+        <div><dt class="mono">Placements</dt><dd data-count="experience">4</dd></div>
+        <div><dt class="mono">Awards</dt><dd data-count="awards">6</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap about-grid">
+    <div>
+      <p class="kicker mono">01 / About</p>
+      <h2>Engineering for the body that moves</h2>
+    </div>
+    <div class="about-text">
+      <p>I'm a fourth-year Biomedical Engineering (Honours) student at the University of Technology Sydney, after two years of Biomedical Science at ACU. That mix means I think about the tissue first and the hardware second.</p>
+      <p>My work so far sits where bionics is built: a lattice spinal cage tuned with FEA, a bioprinted hydrogel that stretches like tendon, wear testing on artificial-joint surfaces, and biosignal hardware from ECG front-ends to a pulse oximeter. Six months in two Sydney hospital biomedical departments taught me what happens to a device once it reaches a ward: it gets tested, repaired and trusted, or it doesn't.</p>
+      <p>I want a career designing bionic devices: prosthetics and implants that restore function. From an internship or graduate role I want time on real design and verification work, a team that will push my FEA, embedded and testing skills further, and exposure to how a medical device goes from prototype to regulated product.</p>
+      <div class="edu" data-list="education" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="kicker mono">02 / Skills</p>
+    <h2>Tools I've used on real work</h2>
+    <div class="skills-grid" data-list="skills" aria-live="polite"><p class="loading mono">Loading skills…</p></div>
+  </div>
+</section>
+
+<section id="projects" class="band">
+  <div class="wrap">
+    <p class="kicker mono">03 / Projects</p>
+    <div class="head-row">
+      <h2>Eighteen projects, measured</h2>
+      <p class="muted">Each card opens the objective, method and results.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects by category"></div>
+    <div class="cards" data-list="projects" aria-live="polite"><p class="loading mono">Loading projects…</p></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="kicker mono">04 / Experience</p>
+    <h2>Placements and research</h2>
+    <ol class="timeline" data-list="experience" aria-live="polite"><li class="loading mono">Loading experience…</li></ol>
+  </div>
+</section>
+
+<section id="awards" class="band">
+  <div class="wrap">
+    <p class="kicker mono">05 / Awards</p>
+    <h2>Awards and selections</h2>
+    <ul class="awards" data-list="awards" aria-live="polite"><li class="loading mono">Loading awards…</li></ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker mono">06 / Contact</p>
+      <h2>Talk about an internship or role</h2>
+      <p class="muted">I'm looking for engineering internships and graduate roles in medical devices and bionics. Email is fastest.</p>
+      <ul class="contact-links">
+        <li><span class="mono">Email</span><a href="mailto:hovigmelk@gmail.com">hovigmelk@gmail.com</a></li>
+        <li><span class="mono">Phone</span><a href="tel:+61401139623">0401 139 623</a></li>
+        <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/hovig-melkonyants" target="_blank" rel="noopener">linkedin.com/in/hovig-melkonyants</a></li>
+      </ul>
+    </div>
+    <form class="form" id="contact-form" novalidate>
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" required maxlength="120" autocomplete="name">
+        <p class="err" id="e-name"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email">
+        <p class="err" id="e-email"></p>
+      </div>
+      <div class="field">
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="message" rows="5" required maxlength="5000"></textarea>
+        <p class="err" id="e-message"></p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-company">Company website</label>
+        <input id="f-company" name="company" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p class="form-status mono" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner mono">
+    <span>© <span id="yr">2026</span> Hovig Melkonyants</span>
+    <span>Sydney, Australia</span>
+  </div>
+</footer>
+
+<dialog class="detail" id="detail" aria-labelledby="d-title">
+  <div class="detail-inner"></div>
+</dialog>
+</body>
+</html>
