@@ -15,7 +15,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Cormorant:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
 <script type="module" src="/app.js"></script>
+<script type="module" src="/motion.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -84,17 +88,17 @@
   </div>
 </div></section>
 
-<section id="approach"><div class="wrap">
+<section id="approach" class="scrolly"><div class="pin"><div class="wrap">
   <h2>From scan to stride</h2>
   <p class="sub">A bionic limb passes through four kinds of engineering. I've done real work at each one.</p>
-  <div class="strip-scroll"><img class="strip" src="/assets/brand/bionic-pipeline.webp" alt="Stages of a prosthesis: scanning the residual limb, socket design sketches, the finished prosthetic leg, and the user walking" width="1971" height="489" loading="lazy"></div>
+  <div class="strip-scroll"><div class="frame"><img class="strip" src="/assets/brand/bionic-pipeline.webp" alt="Stages of a prosthesis: scanning the residual limb, socket design sketches, the finished prosthetic leg, and the user walking" width="1971" height="489" loading="lazy"></div><div class="rail" aria-hidden="true"><i></i></div></div>
   <div class="stages">
     <div class="stage"><span class="no">Stage 1 · Scan</span><h3>Imaging &amp; measurement</h3><p>Segmentation in 3D Slicer and ImageJ to turn surface images into wear area and volume.</p><a href="#project-wear-prediction-artificial-joints">Artificial-joint wear study</a></div>
     <div class="stage"><span class="no">Stage 2 · Design</span><h3>CAD &amp; simulation</h3><p>Voronoi lattices in nTopology, FEA to ASTM F2077 loading.</p><a href="#project-spinal-fusion-cage">Spinal cage, −33% peak stress</a></div>
     <div class="stage"><span class="no">Stage 3 · Build</span><h3>Materials</h3><p>FDM printing and DLP bioprinting in PEGDA.</p><a href="#project-tendon-compliant-mechanism">Tendon scaffold</a></div>
     <div class="stage"><span class="no">Stage 4 · Move</span><h3>Signals &amp; control</h3><p>ECG front-ends, a pulse oximeter and STM32 firmware: the electronics a powered limb runs on.</p><a href="#project-ecg-analogue-front-end">ECG front-end, 4,986 V/V</a></div>
   </div>
-</div></section>
+</div></div></section>
 
 <section class="grid" id="skills"><div class="wrap">
   <h2>Tools on real work</h2>
@@ -144,6 +148,6 @@
   <span>Sydney, Australia</span>
 </div></footer>
 
-<dialog class="detail" id="detail" aria-labelledby="d-title"><div class="detail-inner"></div></dialog>
+<dialog class="detail" id="detail" data-lenis-prevent aria-labelledby="d-title"><div class="detail-inner"></div></dialog>
 </body>
 </html>
