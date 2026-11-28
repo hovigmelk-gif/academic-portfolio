@@ -38,48 +38,56 @@ function renderSkills(rows) {
 function renderExperience(rows) {
   slot("experience").replaceChildren(...rows.map((x) =>
     h("li", { class: "tl-item" },
-      h("p", { class: "tl-period mono" }, x.period),
+      h("p", { class: "tl-period" }, x.period),
       h("div", {}, h("h3", {}, x.role), h("p", { class: "tl-org" }, [x.org, x.location].filter(Boolean).join(" · ")), list(x.bullets)))));
 }
 
 function renderAwards(rows) {
   slot("awards").replaceChildren(...rows.map((a) =>
     h("li", { class: "award" },
-      h("span", { class: "yr mono" }, a.year_label),
+      h("span", { class: "yr" }, a.year_label),
       h("div", {}, h("h3", {}, a.title), h("p", {}, [a.issuer, a.note].filter(Boolean).join(" · "))))));
 }
 
 const dialog = document.getElementById("detail");
+let projects = [];
+const serial = (p) => `SN HM-${String(p.sort_order).padStart(2, "0")}`;
 function openProject(p) {
   dialog.querySelector(".detail-inner").replaceChildren(
     h("button", { class: "close", "aria-label": "Close project details", onclick: () => dialog.close() }, "×"),
     p.image_path && h("div", { class: "detail-hero" }, h("img", { src: IMG_BASE + p.image_path, alt: p.title })),
     h("div", { class: "detail-body" },
-      h("p", { class: "mono muted" }, [p.category, p.context, p.date_label].filter(Boolean).join(" · ")),
+      h("p", { class: "sn" }, [serial(p), p.category, p.context, p.date_label].filter(Boolean).join(" · ")),
       h("h2", { id: "d-title" }, p.title),
-      p.metric && h("p", { class: "card-metric" }, p.metric),
+      p.metric && h("span", { class: "tag" }, p.metric),
       h("h3", {}, "Objective"), h("p", {}, p.objective),
       h("h3", {}, "Process"), list(p.process),
       h("h3", {}, "Results"), list(p.results),
       h("h3", {}, "Skills used"), list(p.skills, "tags")));
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
   history.replaceState(null, "", `#project-${p.slug}`);
 }
 dialog.addEventListener("close", () => history.replaceState(null, "", "#projects"));
 dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+function openFromHash() {
+  const m = location.hash.match(/^#project-(.+)$/);
+  const p = m && projects.find((x) => x.slug === m[1]);
+  if (p) openProject(p);
+}
+window.addEventListener("hashchange", openFromHash);
 
 function renderProjects(rows) {
-  const cards = rows.map((p) => {
-    const card = h("button", { class: "card" + (p.featured ? " featured" : ""), type: "button", "data-cat": p.category, onclick: () => openProject(p) },
-      h("div", { class: "card-img" }, p.image_path && h("img", { src: IMG_BASE + p.image_path, alt: "", loading: "lazy", width: 640, height: 400 })),
-      h("div", { class: "card-body" },
-        h("div", { class: "card-meta mono" }, h("span", {}, p.featured ? "★ " + p.category : p.category), p.date_label && h("span", {}, p.date_label)),
+  projects = rows;
+  const cards = rows.map((p) =>
+    h("button", { class: "card", type: "button", "data-cat": p.category, onclick: () => openProject(p) },
+      h("div", { class: "ph" }, p.image_path && h("img", { src: IMG_BASE + p.image_path, alt: "", loading: "lazy", width: 640, height: 480 })),
+      h("div", { class: "cb" },
+        h("span", { class: "sn" }, serial(p), p.featured && h("b", {}, " · FEATURED")),
         h("h3", {}, p.title),
-        p.metric && h("p", { class: "card-metric" }, p.metric),
+        p.metric && h("span", { class: "tag" }, p.metric),
         h("p", {}, p.summary),
-        h("span", { class: "card-more" }, "Read the full project →")));
-    return card;
-  });
+        h("p", { class: "ft" }, h("span", {}, p.category), h("span", {}, p.date_label || p.context || "")))));
   slot("projects").replaceChildren(...cards);
 
   const counts = rows.reduce((m, p) => m.set(p.category, (m.get(p.category) || 0) + 1), new Map());
@@ -89,10 +97,7 @@ function renderProjects(rows) {
     for (const c of cards) c.hidden = cat !== null && c.dataset.cat !== cat;
   } }, label, h("span", { class: "n" }, n));
   filters.replaceChildren(chip("All", null, rows.length), ...[...counts].map(([c, n]) => chip(c, c, n)));
-
-  const m = location.hash.match(/^#project-(.+)$/);
-  const deep = m && rows.find((p) => p.slug === m[1]);
-  if (deep) openProject(deep);
+  openFromHash();
 }
 
 function setCount(name, n) {
