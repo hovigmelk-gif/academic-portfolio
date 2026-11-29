@@ -174,18 +174,6 @@ insert into public.projects (slug, title, category, context, date_label, summary
  array['Arduino','MOSFET switching','PWM','Sensors'],
  'projects/smart-led-strip.webp', false, 12),
 
-($$laptop-cooling-stand$$, $$Portable Laptop Stand with Built-In Cooling$$, $$Product & UX Design$$, $$University project$$, null,
- $$Concept and prototype for a 10–19" laptop stand with a 200 mm fan, temperature indication and auto-on cooling.$$,
- $$200 mm fan · 10–19"$$,
- $$Develop a portable laptop stand with in-built cooling to address overheating, improving user experience, productivity and laptop lifespan for a broad range of stakeholders.$$,
- array[$$Designed a prototype with a 200 mm fan, RGB lighting, temperature display and colour-coded overheating indicators.$$,
-       $$Accommodated 10–19 inch laptops with attention to noise and user control.$$,
-       $$Selected materials for base, fans, heat sinks and controls, weighing plastic against metal.$$,
-       $$Planned manufacture by injection moulding, CNC machining and assembly, with eco-friendly materials and shock/overheat hazards addressed.$$],
- array[$$Prototype met needs for effective cooling, compatibility, adjustable settings, low noise and durability.$$,
-       $$Cooling activates automatically when laptop temperature exceeds a safe level.$$],
- array['Product design','Material selection','Manufacturing processes','Sustainability'],
- 'projects/laptop-cooling-stand.webp', false, 13),
 
 ($$daintree-wildlife-app$$, $$Port Douglas Daintree Wildlife Monitor$$, $$Product & UX Design$$, $$University project$$, null,
  $$Mobile app concept letting the public learn about local wildlife threats and report risks to rangers, prototyped in Figma.$$,

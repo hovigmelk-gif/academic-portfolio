@@ -145,13 +145,14 @@ html.motion .stage.on { opacity: 1; box-shadow: inset 0 2px var(--cyan); }
 .chip:hover { color: var(--ink); border-color: var(--cyan); }
 .chip[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--deep); }
 .chip .n { margin-left: 6px; opacity: .7; }
-.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1040px; }
-.card { --mx: 50%; --my: -40%; background: radial-gradient(380px circle at var(--mx) var(--my), rgba(143, 216, 255, .1), transparent 60%) var(--navy); border: 1px solid var(--line); display: flex; flex-direction: column; color: inherit; font: inherit; text-align: left; padding: 0; cursor: pointer; transition: transform .25s, border-color .25s; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.card { --mx: 50%; --my: -40%; background: radial-gradient(380px circle at var(--mx) var(--my), rgba(143, 216, 255, .1), transparent 60%) var(--navy); border: 1px solid var(--line); display: flex; color: inherit; font: inherit; text-align: left; padding: 0; cursor: pointer; transition: transform .25s, border-color .25s; }
 .card:hover { transform: translateY(-3px); border-color: var(--line2); }
-.ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0a1220; }
-.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+/* Split tile: portrait photo on the left, text on the right; the photo grows with the text but never below 3:4. */
+.ph { position: relative; flex: 0 0 40%; aspect-ratio: 3 / 4; overflow: hidden; background: #0a1220; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .card:hover .ph img { transform: scale(1.03); }
-.cb { padding: 18px 18px 0; display: flex; flex-direction: column; gap: 10px; flex: 1; width: 100%; }
+.cb { min-width: 0; padding: 18px 18px 0; display: flex; flex-direction: column; gap: 10px; flex: 1; width: 100%; }
 .sn { font: 400 .78rem 'JetBrains Mono', monospace; color: var(--soft); }
 .sn b { color: var(--warm); font-weight: 400; }
 .cb h3 { font: 600 1.4rem/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; }
@@ -225,7 +226,8 @@ html.motion .stage.on { opacity: 1; box-shadow: inset 0 2px var(--cyan); }
 @media (max-width: 960px) {
   .poster { grid-template-columns: 1fr 1fr; }
   .fig { grid-column: 1 / -1; }
-  .cards, .skills { grid-template-columns: 1fr 1fr; }
+  .skills { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: 1fr; max-width: 680px; }
   .skill:nth-child(n) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .skill:nth-child(2n) { border-right: 0; }
   .skill:nth-last-child(-n+2) { border-bottom: 0; }
@@ -247,7 +249,9 @@ html.motion .stage.on { opacity: 1; box-shadow: inset 0 2px var(--cyan); }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
   .sheet { margin: 8px; }
-  .poster, .cards, .stages, .skills { grid-template-columns: 1fr; }
+  .poster, .stages, .skills { grid-template-columns: 1fr; }
+  .card { flex-direction: column; }
+  .ph { flex: none; aspect-ratio: 1; }
   .skill:nth-child(n) { border-right: 0; border-bottom: 1px solid var(--line); }
   .skill:last-child { border-bottom: 0; }
   .stage { border-right: 0; border-bottom: 1px solid var(--line); }
