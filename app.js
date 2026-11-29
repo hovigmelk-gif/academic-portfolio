@@ -81,7 +81,7 @@ function renderProjects(rows) {
   projects = rows;
   const cards = rows.map((p) =>
     h("button", { class: "card", type: "button", "data-cat": p.category, onclick: () => openProject(p) },
-      h("div", { class: "ph" }, p.image_path && h("img", { src: IMG_BASE + p.image_path, alt: "", loading: "lazy", width: 640, height: 480 })),
+      h("div", { class: "ph" }, p.image_path && h("img", { src: IMG_BASE + p.image_path, alt: "", loading: "lazy", width: 640, height: 800 })),
       h("div", { class: "cb" },
         h("span", { class: "sn" }, serial(p), p.featured && h("b", {}, " · FEATURED")),
         h("h3", {}, p.title),

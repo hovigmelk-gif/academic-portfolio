@@ -145,10 +145,10 @@ html.motion .stage.on { opacity: 1; box-shadow: inset 0 2px var(--cyan); }
 .chip:hover { color: var(--ink); border-color: var(--cyan); }
 .chip[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--deep); }
 .chip .n { margin-left: 6px; opacity: .7; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1040px; }
 .card { --mx: 50%; --my: -40%; background: radial-gradient(380px circle at var(--mx) var(--my), rgba(143, 216, 255, .1), transparent 60%) var(--navy); border: 1px solid var(--line); display: flex; flex-direction: column; color: inherit; font: inherit; text-align: left; padding: 0; cursor: pointer; transition: transform .25s, border-color .25s; }
 .card:hover { transform: translateY(-3px); border-color: var(--line2); }
-.ph { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0a1220; }
+.ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0a1220; }
 .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .card:hover .ph img { transform: scale(1.03); }
 .cb { padding: 18px 18px 0; display: flex; flex-direction: column; gap: 10px; flex: 1; width: 100%; }
@@ -166,7 +166,7 @@ html.motion .stage.on { opacity: 1; box-shadow: inset 0 2px var(--cyan); }
 .detail::backdrop { background: rgba(0, 6, 14, .82); }
 .detail[open] { animation: rise .3s ease-out; }
 .detail-inner { padding-bottom: 32px; }
-.detail-hero { aspect-ratio: 21 / 9; overflow: hidden; background: #000; }
+.detail-hero { height: min(60vh, 560px); overflow: hidden; background: #000; }
 .detail-hero img { width: 100%; height: 100%; object-fit: contain; }
 .detail-body { padding: 26px clamp(20px, 4vw, 40px) 0; }
 .detail-body h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin: 8px 0 12px; }
