@@ -20,6 +20,7 @@
 <script src="/assets/vendor/lenis.min.js" defer></script>
 <script type="module" src="/app.js"></script>
 <script type="module" src="/motion.js"></script>
+<script type="module" src="/orbit.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,9 +47,10 @@
     </nav>
     <div class="hero-top">
       <div class="copy">
+        <p class="kicker">Turning disability to capability.</p>
         <h1>Hovig<span class="o">Melkonyants</span></h1>
         <p class="lede">Biomedical engineer training across every stage of a bionic limb: <b>scanning, design, materials and the signals that drive it.</b></p>
-        <p class="status mono"><b>&gt;_</b> Seeking 2027 internships in medical devices<i class="cursor"></i></p>
+        <p class="status mono"><b>&gt;_</b> Prosthesis for power in every stride<i class="cursor"></i></p>
         <div class="actions">
           <a class="btn p" href="#projects">See the projects</a>
           <a class="btn" href="mailto:hovigmelk@gmail.com">Email Hovig</a>
@@ -66,12 +68,14 @@
   <div class="poster">
     <div>
       <h3>Aim</h3>
-      <p>A career designing bionic devices: prosthetics and implants that give people back movement.</p>
-      <p>From an internship or graduate role I want real design and verification work, a team that pushes my FEA, embedded and testing skills further, and to see how a device goes from prototype to regulated product.</p>
+      <p>A career in bionic limbs, prosthetic interfaces and rehabilitation engineering.</p>
+      <p>It's personal: a close family member has lived with lower-limb paralysis from poliomyelitis. That's why I work on technology that gives people back mobility, independence and quality of life.</p>
+      <p>Next I want research and design work on wearable gait sensing, smart prosthetic sockets, EMG-based control, osseointegration and device–tissue interaction.</p>
     </div>
     <div>
       <h3>Methods</h3>
-      <p>FEA and lattice design, DLP bioprinting, tribology, analogue and embedded electronics.</p>
+      <p>Research at the University of Sydney linking pin-on-disc friction measurements to 3D Slicer segmentation of artificial-joint wear surfaces.</p>
+      <p>Literature work on prosthetic sockets, osseointegration and AI in prosthetic design. FEA and lattice design, DLP bioprinting, analogue and embedded electronics.</p>
       <p>Six months testing and repairing equipment to AS/NZS 3551 at Royal Prince Alfred and Concord hospitals.</p>
       <h3>Education</h3>
       <div class="edu" data-list="education" aria-live="polite"></div>
@@ -99,6 +103,32 @@
     <div class="stage"><span class="no">Stage 4 · Move</span><h3>Signals &amp; control</h3><p>ECG front-ends, a pulse oximeter and STM32 firmware: the electronics a powered limb runs on.</p><a href="#project-ecg-analogue-front-end">ECG front-end, 4,986 V/V</a></div>
   </div>
 </div></div></section>
+
+<section class="grid" id="concepts"><div class="wrap">
+  <h2>Lower-limb concepts</h2>
+  <p class="sub">Concept sketches for each part of a lower-limb prosthesis: scan, socket, cover, pylon and foot. Pick a view; hover a card to stop the ring.</p>
+  <div class="orbit-modes" role="group" aria-label="Gallery view">
+    <button class="chip" type="button" data-mode="flat" aria-pressed="true">Flat</button>
+    <button class="chip" type="button" data-mode="tilt" aria-pressed="false">Tilt</button>
+    <button class="chip" type="button" data-mode="ring" aria-pressed="false">Ring</button>
+    <button class="chip" type="button" data-mode="gallery" aria-pressed="false">Gallery</button>
+  </div>
+  <div class="orbit">
+    <figure class="orbit-card"><img src="/assets/concepts/transtibial-blueprint.webp" alt="Blueprint of a transtibial prosthesis" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/scan-setup.webp" alt="Residual-limb scanning setup" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/limb-scan.webp" alt="Residual limb on a scanner bed" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/lattice-cover.webp" alt="Lattice prosthetic leg cover" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/segmented-cover.webp" alt="Segmented leg cover" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/sport-socket.webp" alt="Running blade with socket" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/spring-pylon.webp" alt="Spring pylon concept" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/pylon-outline.webp" alt="Pylon outline sketch" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/brace-design.webp" alt="Knee-ankle-foot brace design" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/socket-detail.webp" alt="Socket detail" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/knee-detail.webp" alt="Knee joint detail" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/foot-detail.webp" alt="Prosthetic foot detail" loading="lazy"></figure>
+    <figure class="orbit-card"><img src="/assets/concepts/lattice-disc.webp" alt="Lattice cross-section" loading="lazy"></figure>
+  </div>
+</div></section>
 
 <section class="grid" id="skills"><div class="wrap">
   <h2>Tools on real work</h2>

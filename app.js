@@ -52,10 +52,12 @@ function renderAwards(rows) {
 const dialog = document.getElementById("detail");
 let projects = [];
 const serial = (p) => `SN HM-${String(p.sort_order).padStart(2, "0")}`;
+// The tendon photo carries the same callouts as Fig. 1 in the About section.
+const notes = (p) => p.slug === "tendon-compliant-mechanism" ? [...document.querySelectorAll(".fig .lbl")].map((n) => n.cloneNode(true)) : [];
 function openProject(p) {
   dialog.querySelector(".detail-inner").replaceChildren(
     h("button", { class: "close", "aria-label": "Close project details", onclick: () => dialog.close() }, "×"),
-    p.image_path && h("div", { class: "detail-hero" }, h("img", { src: IMG_BASE + p.image_path, alt: p.title })),
+    p.image_path && h("div", { class: "detail-hero" }, h("img", { src: IMG_BASE + p.image_path, alt: p.title }), notes(p)),
     h("div", { class: "detail-body" },
       h("p", { class: "sn" }, [serial(p), p.category, p.context, p.date_label].filter(Boolean).join(" · ")),
       h("h2", { id: "d-title" }, p.title),
@@ -81,7 +83,7 @@ function renderProjects(rows) {
   projects = rows;
   const cards = rows.map((p) =>
     h("button", { class: "card", type: "button", "data-cat": p.category, onclick: () => openProject(p) },
-      h("div", { class: "ph" }, p.image_path && h("img", { src: IMG_BASE + p.image_path, alt: "", loading: "lazy", width: 640, height: 800 })),
+      h("div", { class: "ph" }, p.image_path && h("img", { src: IMG_BASE + p.image_path, alt: "", loading: "lazy", width: 640, height: 800 }), notes(p)),
       h("div", { class: "cb" },
         h("span", { class: "sn" }, serial(p), p.featured && h("b", {}, " · FEATURED")),
         h("h3", {}, p.title),

@@ -56,6 +56,7 @@ a { color: inherit; }
 .hero-top { position: relative; z-index: 3; margin-block: auto; padding: clamp(32px, 6vh, 72px) 0 clamp(48px, 8vh, 96px); }
 h1 { font: 700 clamp(3.4rem, 8.6vw, 8rem)/.84 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0; }
 h1 .o { display: block; color: transparent; -webkit-text-stroke: 1.6px var(--cyan); }
+.kicker { margin: 0 0 18px; font: 500 italic clamp(1.5rem, 2.6vw, 2.3rem)/1.1 Cormorant, serif; color: var(--cyan); }
 .lede { font-size: clamp(1.1rem, 1.5vw, 1.28rem); max-width: 40ch; color: var(--soft); margin: 26px 0 14px; }
 .lede b { color: var(--ink); font-weight: 500; }
 .status { color: var(--soft); margin: 0 0 28px; }
@@ -162,12 +163,21 @@ html.motion .stage.on { opacity: 1; box-shadow: inset 0 2px var(--cyan); }
 .ft span { padding: 10px 0 12px; }
 .ft span + span { border-left: 1px solid var(--line); padding-left: 12px; }
 
+/* Concept orbit */
+.orbit-modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.orbit { position: relative; height: clamp(520px, 78vh, 760px); overflow: hidden; }
+.orbit-card { position: absolute; left: 0; top: 0; margin: 0; padding: 10px; display: grid; place-items: center; background: var(--navy); border: 1px solid var(--line2); transition: border-color .3s, box-shadow .3s; will-change: transform; }
+.orbit-card img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.orbit-card:hover { border-color: var(--cyan); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
+.orbit-card:hover img { transform: translateY(-6px) scale(1.06); }
+
 /* Detail dialog */
 .detail { width: min(880px, 100% - 32px); max-height: min(90vh, 100% - 32px); padding: 0; border: 1.5px solid var(--line2); background: var(--navy); color: var(--ink); }
 .detail::backdrop { background: rgba(0, 6, 14, .82); }
 .detail[open] { animation: rise .3s ease-out; }
 .detail-inner { padding-bottom: 32px; }
-.detail-hero { height: min(60vh, 560px); overflow: hidden; background: #000; }
+.detail-hero { position: relative; height: min(60vh, 560px); overflow: hidden; background: #000; }
+.ph .lbl { font-size: .92rem; --w: 28px; }
 .detail-hero img { width: 100%; height: 100%; object-fit: contain; }
 .detail-body { padding: 26px clamp(20px, 4vw, 40px) 0; }
 .detail-body h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin: 8px 0 12px; }
