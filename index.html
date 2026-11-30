@@ -21,6 +21,7 @@
 <script type="module" src="/app.js"></script>
 <script type="module" src="/motion.js"></script>
 <script type="module" src="/orbit.js"></script>
+<script type="module" src="/sockets.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +39,7 @@
       <ul id="menu">
         <li><a href="#about">About</a></li>
         <li><a href="#approach">Approach</a></li>
+        <li><a href="#sockets">Sockets</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -70,7 +72,7 @@
       <h3>Aim</h3>
       <p>A career in bionic limbs, prosthetic interfaces and rehabilitation engineering.</p>
       <p>It's personal: a close family member has lived with lower-limb paralysis from poliomyelitis. That's why I work on technology that gives people back mobility, independence and quality of life.</p>
-      <p>Next I want research and design work on wearable gait sensing, smart prosthetic sockets, EMG-based control, osseointegration and device–tissue interaction.</p>
+      <p>My strongest interest is movement and balance disorders: work where mechanical design, embedded systems and signal analysis meet the body.</p>
     </div>
     <div>
       <h3>Methods</h3>
@@ -80,28 +82,42 @@
       <h3>Education</h3>
       <div class="edu" data-list="education" aria-live="polite"></div>
     </div>
-    <figure class="fig">
-      <div class="plate">
-        <img src="/assets/projects/tendon-compliant-mechanism.webp" alt="DLP-bioprinted PEGDA tendon scaffold beside a ruler">
-        <span class="lbl" style="top:22%;left:4%;--o:1"><b>1</b> Curved hinge</span>
-        <span class="lbl" style="top:48%;right:4%;--o:-1"><b>2</b> PEGDA hydrogel</span>
-        <span class="lbl" style="top:74%;left:4%;--o:1"><b>3</b> ≈1.75× stretch</span>
-      </div>
-      <figcaption><b>Fig. 1</b>Bio-printable compliant mechanism for tendon replacement, presented at the IEEE EMBS Bioprinting Workshop, 2025.</figcaption>
-    </figure>
+    <aside class="focus" aria-labelledby="focus-h">
+      <h3 id="focus-h">Research focus</h3>
+      <img src="/assets/concepts/transtibial-blueprint.webp" alt="" width="226" height="465">
+      <ol>
+        <li>Wearable sensing for gait and movement analysis</li>
+        <li>Smart prosthetic sockets and device–tissue interaction</li>
+        <li>Neural and EMG-based control</li>
+        <li>Osseointegration</li>
+        <li>Image- and data-based assessment of prosthetic performance</li>
+      </ol>
+    </aside>
   </div>
 </div></section>
 
 <section id="approach" class="scrolly"><div class="pin"><div class="wrap">
   <h2>From scan to stride</h2>
   <p class="sub">A bionic limb passes through four kinds of engineering. I've done real work at each one.</p>
-  <div class="strip-scroll"><div class="frame"><img class="strip" src="/assets/brand/bionic-pipeline.webp" alt="Stages of a prosthesis: scanning the residual limb, socket design sketches, the finished prosthetic leg, and the user walking" width="1971" height="489" loading="lazy"></div><div class="rail" aria-hidden="true"><i></i></div></div>
   <div class="stages">
-    <div class="stage"><span class="no">Stage 1 · Scan</span><h3>Imaging &amp; measurement</h3><p>Segmentation in 3D Slicer and ImageJ to turn surface images into wear area and volume.</p><a href="#project-wear-prediction-artificial-joints">Artificial-joint wear study</a></div>
-    <div class="stage"><span class="no">Stage 2 · Design</span><h3>CAD &amp; simulation</h3><p>Voronoi lattices in nTopology, FEA to ASTM F2077 loading.</p><a href="#project-spinal-fusion-cage">Spinal cage, −33% peak stress</a></div>
-    <div class="stage"><span class="no">Stage 3 · Build</span><h3>Materials</h3><p>FDM printing and DLP bioprinting in PEGDA.</p><a href="#project-tendon-compliant-mechanism">Tendon scaffold</a></div>
-    <div class="stage"><span class="no">Stage 4 · Move</span><h3>Signals &amp; control</h3><p>ECG front-ends, a pulse oximeter and STM32 firmware: the electronics a powered limb runs on.</p><a href="#project-ecg-analogue-front-end">ECG front-end, 4,986 V/V</a></div>
+    <article class="stage">
+      <figure class="sfig"><img src="/assets/concepts/scan-setup.webp" alt="Sketch of a person with a transtibial prosthesis standing beside a scanner" loading="lazy"><img class="inset" src="/assets/concepts/limb-scan.webp" alt="" loading="lazy"></figure>
+      <div class="stxt"><span class="no">01 · Scan</span><h3>Imaging &amp; measurement</h3><p>Capture the residual limb, then segment it. I use 3D Slicer and ImageJ to turn surface images into measured area and volume.</p><a href="#project-wear-prediction-artificial-joints">Artificial-joint wear study</a></div>
+    </article>
+    <article class="stage">
+      <figure class="sfig"><img src="/assets/concepts/socket-detail.webp" alt="Cut-away sketch of a prosthetic socket" loading="lazy"><img class="inset" src="/assets/concepts/lattice-disc.webp" alt="" loading="lazy"></figure>
+      <div class="stxt"><span class="no">02 · Design</span><h3>CAD &amp; simulation</h3><p>Shape the socket and the structure behind it. Voronoi lattices in nTopology, FEA under standard loading.</p><a href="#project-spinal-fusion-cage">Spinal cage, −33% peak stress</a></div>
+    </article>
+    <article class="stage">
+      <figure class="sfig"><img src="/assets/concepts/segmented-cover.webp" alt="Sketch of a segmented 3D-printed leg cover" loading="lazy"><img class="inset" src="/assets/concepts/lattice-cover.webp" alt="" loading="lazy"></figure>
+      <div class="stxt"><span class="no">03 · Build</span><h3>Materials &amp; making</h3><p>Print it and test it. FDM for structure, DLP bioprinting in PEGDA for soft tissue.</p><a href="#project-tendon-compliant-mechanism">Tendon scaffold</a></div>
+    </article>
+    <article class="stage">
+      <figure class="sfig"><img src="/assets/concepts/transtibial-blueprint.webp" alt="Blueprint of a complete transtibial prosthesis" loading="lazy"><img class="inset" src="/assets/concepts/foot-detail.webp" alt="" loading="lazy"></figure>
+      <div class="stxt"><span class="no">04 · Move</span><h3>Signals &amp; control</h3><p>Make it respond. ECG front-ends, a pulse oximeter and STM32 firmware: the electronics a powered limb runs on.</p><a href="#project-ecg-analogue-front-end">ECG front-end, 4,986 V/V</a></div>
+    </article>
   </div>
+  <div class="rail" aria-hidden="true"><i></i></div>
 </div></div></section>
 
 <section class="grid" id="concepts"><div class="wrap">
@@ -127,6 +143,23 @@
     <figure class="orbit-card"><img src="/assets/concepts/knee-detail.webp" alt="Knee joint detail" loading="lazy"></figure>
     <figure class="orbit-card"><img src="/assets/concepts/foot-detail.webp" alt="Prosthetic foot detail" loading="lazy"></figure>
     <figure class="orbit-card"><img src="/assets/concepts/lattice-disc.webp" alt="Lattice cross-section" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section id="sockets"><div class="wrap">
+  <h2>Socket designs in 3D</h2>
+  <p class="sub">Four ways to hold a transtibial residual limb, modelled in the browser. Pick a design to turn it to the front; drag to orbit.</p>
+  <div class="s3d">
+    <div class="s3d-stage"><canvas id="socket-canvas" aria-label="3D turntable of four transtibial socket designs"></canvas><p class="s3d-note mono">Loading 3D view…</p></div>
+    <div class="s3d-panel">
+      <div class="orbit-modes" role="group" aria-label="Socket design">
+        <button class="chip" type="button" data-socket="0" aria-pressed="true">PTB</button>
+        <button class="chip" type="button" data-socket="1" aria-pressed="false">TSB + liner</button>
+        <button class="chip" type="button" data-socket="2" aria-pressed="false">Lattice</button>
+        <button class="chip" type="button" data-socket="3" aria-pressed="false">Strut frame</button>
+      </div>
+      <div class="s3d-info" aria-live="polite"></div>
+    </div>
   </div>
 </div></section>
 

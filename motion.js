@@ -1,4 +1,4 @@
-// Scroll motion: Lenis smooth scroll, hero parallax, pinned scan-to-stride sequence,
+// Scroll motion: Lenis smooth scroll, hero parallax, pinned scan-to-stride steps,
 // and the project-card spotlight. Everything here is optional: without it the page is
 // a normal static layout (reduced motion, small screens, or the vendor scripts failing).
 const { gsap, ScrollTrigger, Lenis } = window;
@@ -45,31 +45,15 @@ if (gsap && ScrollTrigger && Lenis && !matchMedia("(prefers-reduced-motion: redu
       .to(".hero-top", { yPercent: 45, opacity: 0.2, ease: "none" }, 0)
       .to(".banner", { yPercent: 18, ease: "none" }, 0);
 
-    // Pipeline: zoom into the strip, then pan stage by stage (scan, sockets, leg, walking), then pull back.
-    const strip = document.querySelector(".strip");
+    // Pipeline: the section pins while four steps scroll past; the active step's sketch fades in on the right.
     const stages = [...document.querySelectorAll(".stage")];
     const fill = document.querySelector(".rail i");
-    const S = 1.9;
-    const focus = [0.14, 0.4, 0.62, 0.83]; // horizontal centre of each stage in bionic-pipeline.webp
-    const xp = (f) => Math.max((1 - S) * 100, Math.min(0, (0.5 - f * S) * 100));
-    const holds = [];
-    const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
-    tl.fromTo(strip, { scale: 1, xPercent: 0 }, { scale: S, xPercent: xp(focus[0]), duration: 1 });
-    focus.forEach((f, i) => {
-      if (i) tl.to(strip, { xPercent: xp(f), duration: 1 });
-      holds.push(tl.duration());
-      tl.to({}, { duration: 0.8 });
-    });
-    tl.to(strip, { scale: 1, xPercent: 0, duration: 1 });
-
     const setStage = (i) => stages.forEach((s, k) => s.classList.toggle("on", i < 0 || k === i));
     ScrollTrigger.create({
-      trigger: "#approach", start: "top top", end: "bottom bottom", scrub: 0.6, animation: tl,
+      trigger: "#approach", start: "top top", end: "bottom bottom",
       onUpdate: (self) => {
         fill.style.transform = `scaleX(${self.progress})`;
-        const t = self.progress * tl.duration();
-        const i = holds.findLastIndex((h) => t >= h - 0.5);
-        setStage(t > tl.duration() - 0.6 ? -1 : Math.max(0, i));
+        setStage(Math.min(stages.length - 1, Math.floor(self.progress * stages.length)));
       },
     });
     setStage(0);
