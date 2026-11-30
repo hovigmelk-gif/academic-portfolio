@@ -1,0 +1,182 @@
+{
+ "ok": true,
+ "path": "C:\\Users\\hovm3\\AppData\\Local\\Temp\\claude\\3bd89eb97c87804b\\49b8a536-11fb-4690-a286-75adb124e4c4\\scratchpad\\fea\\esr_keel.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "large_displacement",
+   "message": "It moves 13.9 mm, about 5% of its size: check the fit if it mates with another part",
+   "location": "(177.467, 0.801, 1.332)",
+   "hint": "maximum displacement 13.92 mm, bounding-box diagonal 256.4 mm",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved esr_keel/esr_keel of esr_keel.step: peak 265.4833 MPa, safety factor 2.26",
+ "measurements": {
+  "max_von_mises_MPa": 265.4833,
+  "max_von_mises_gauss_MPa": 239.4931,
+  "max_von_mises_at_mm": [
+   5.473,
+   -30.0,
+   95.0
+  ],
+  "yield_MPa": 600.0,
+  "max_displacement_mm": 13.921598,
+  "max_displacement_at_mm": [
+   177.467,
+   0.801,
+   1.332
+  ],
+  "applied_force_N": [
+   0.0,
+   0.0,
+   1000.0
+  ],
+  "reaction_force_N": [
+   0.0,
+   -0.0,
+   -1000.0005
+  ],
+  "deformation_scale": 1.0,
+  "safety_factor": 2.26,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 265.4833,
+    "limit": 600.0,
+    "unit": "MPa",
+    "ratio": 0.442478,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "esr_keel/f:esr_foot_fea.body~561baf0d7690",
+     "at": [
+      5.473,
+      -30.0,
+      95.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 11752,
+   "straightened": 0,
+   "nodes": 23702,
+   "dofs": 71106,
+   "size_mm": 4.5403,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 7.108,
+   "solve_s": 9.166,
+   "stress_s": 0.034
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "esr_keel/f:esr_foot_fea.body~561baf0d7690"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "esr_keel/f:esr_foot_fea.keel~f6ba12f64342"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "material": {
+    "name": "CFRP quasi-isotropic (approx.)",
+    "E_MPa": 70000,
+    "nu": 0.1,
+    "yield_MPa": 600,
+    "density_t_per_mm3": 1.6e-09
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "CFRP quasi-isotropic (approx.)",
+   "E_MPa": 70000.0,
+   "nu": 0.1,
+   "yield_MPa": 600.0,
+   "density_t_per_mm3": 1.6e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "esr_keel/f:esr_foot_fea.body~561baf0d7690"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     0.0,
+     -0.0,
+     -1000.0005
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 6.4098,
+   "from_max_von_mises_MPa": 267.2229,
+   "size_mm": 4.5403,
+   "max_von_mises_MPa": 265.4833
+  },
+  "named_faces": {
+   "esr_keel/f:esr_foot_fea.body~561baf0d7690": {
+    "ref": "esr_keel/f:esr_foot_fea.body~561baf0d7690",
+    "ordinal": 148,
+    "area": 539.8992898266613,
+    "center": [
+     0.974334152812503,
+     0.0,
+     95.0
+    ]
+   },
+   "esr_keel/f:esr_foot_fea.keel~f6ba12f64342": {
+    "ref": "esr_keel/f:esr_foot_fea.keel~f6ba12f64342",
+    "ordinal": 2,
+    "area": 492.3779493924105,
+    "center": [
+     178.05707115360065,
+     2.070429363499589e-16,
+     5.392725273765135
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "esr_keel/esr_keel",
+ "written": [
+  "C:\\Users\\hovm3\\AppData\\Local\\Temp\\claude\\3bd89eb97c87804b\\49b8a536-11fb-4690-a286-75adb124e4c4\\scratchpad\\fea\\keel_toe\\result.json",
+  "C:\\Users\\hovm3\\AppData\\Local\\Temp\\claude\\3bd89eb97c87804b\\49b8a536-11fb-4690-a286-75adb124e4c4\\scratchpad\\fea\\keel_toe\\result.glb",
+  "C:\\Users\\hovm3\\AppData\\Local\\Temp\\claude\\3bd89eb97c87804b\\49b8a536-11fb-4690-a286-75adb124e4c4\\scratchpad\\fea\\keel_toe\\result.vtu",
+  "C:\\Users\\hovm3\\AppData\\Local\\Temp\\claude\\3bd89eb97c87804b\\49b8a536-11fb-4690-a286-75adb124e4c4\\scratchpad\\fea\\keel_toe\\stress.png",
+  "C:\\Users\\hovm3\\AppData\\Local\\Temp\\claude\\3bd89eb97c87804b\\49b8a536-11fb-4690-a286-75adb124e4c4\\scratchpad\\fea\\keel_toe\\displacement.png"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

@@ -101,9 +101,8 @@ h3 { margin: 0; }
 .stages { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
 .stage { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
 .stage:last-child { border-right: 0; }
-.sfig { position: relative; margin: 0; height: 260px; display: grid; place-items: center; border-bottom: 1px solid var(--line); background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 28px, var(--navy); overflow: hidden; }
-.sfig img { max-height: 84%; max-width: 70%; object-fit: contain; }
-.sfig .inset { position: absolute; right: 12px; bottom: 12px; width: 26%; max-width: none; max-height: 40%; padding: 6px; border: 1px solid var(--line2); background: var(--deep); }
+.sfig { position: relative; margin: 0; height: 380px; display: grid; place-items: center; border-bottom: 1px solid var(--line); background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 28px, var(--navy); overflow: hidden; }
+.sfig img { position: absolute; inset: 3%; width: 94%; height: 94%; object-fit: contain; }
 .stxt { padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .stage .no { font: 600 .85rem 'Barlow Condensed', sans-serif; letter-spacing: .16em; color: var(--cyan); text-transform: uppercase; }
 .stage h3 { font: 600 1.5rem/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0; }
@@ -122,8 +121,7 @@ html.motion .scrolly .sub { margin-bottom: clamp(16px, 3vh, 32px); }
 html.motion .rail { display: block; margin-top: 20px; }
 html.motion .stages { grid-template-columns: minmax(320px, .85fr) 1.3fr; column-gap: 56px; border: 0; }
 html.motion .stage { display: contents; }
-html.motion .sfig { grid-column: 2; grid-row: 1 / span 4; height: min(58vh, 540px); border: 1px solid var(--line); opacity: 0; transform: translateY(18px) scale(.97); transition: opacity .5s, transform .7s cubic-bezier(.16, 1, .3, 1); }
-html.motion .sfig .inset { width: 22%; }
+html.motion .sfig { grid-column: 2; grid-row: 1 / span 4; height: min(66vh, 620px); border: 1px solid var(--line); opacity: 0; transform: translateY(18px) scale(.97); transition: opacity .5s, transform .7s cubic-bezier(.16, 1, .3, 1); }
 html.motion .stxt { grid-column: 1; padding: 14px 0 14px 22px; border-left: 2px solid var(--line); opacity: .38; transition: opacity .45s, border-color .45s; }
 html.motion .stxt p, html.motion .stxt a { display: none; }
 html.motion .stage.on .sfig { opacity: 1; transform: none; }
@@ -174,13 +172,26 @@ html.motion .stages { align-content: center; }
 .ft span { padding: 10px 0 12px; }
 .ft span + span { border-left: 1px solid var(--line); padding-left: 12px; }
 
-/* Concept orbit */
+/* Concept cards */
 .orbit-modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
-.orbit { position: relative; height: clamp(520px, 78vh, 760px); overflow: hidden; }
-.orbit-card { position: absolute; left: 0; top: 0; margin: 0; padding: 10px; display: grid; place-items: center; background: var(--navy); border: 1px solid var(--line2); transition: border-color .3s, box-shadow .3s; will-change: transform; }
-.orbit-card img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
-.orbit-card:hover { border-color: var(--cyan); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
-.orbit-card:hover img { transform: translateY(-6px) scale(1.06); }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1px; margin-top: 18px; background: var(--line); border: 1px solid var(--line); }
+.concept { display: flex; flex-direction: column; gap: 6px; padding: 0 18px 18px; background: var(--navy); transition: background .3s; }
+.concept[hidden] { display: none; }
+.concept img { width: calc(100% + 36px); height: auto; aspect-ratio: 3 / 4; margin: 0 -18px 8px; object-fit: contain; border-bottom: 1px solid var(--line); background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.concept:hover { background: #062140; }
+.concept:hover img { transform: scale(1.04); }
+.concept .no { font: 600 .8rem 'Barlow Condensed', sans-serif; letter-spacing: .16em; color: var(--cyan); text-transform: uppercase; }
+.concept h3 { margin: 0; font: 600 1.35rem/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.concept p { margin: 0; color: var(--soft); font-size: .92rem; }
+.concept details { margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--soft); }
+.concept summary { cursor: pointer; color: var(--ink); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.concept summary:hover { color: var(--cyan); }
+.concept ul { margin: 6px 0 8px; padding-left: 18px; }
+.concept details a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 4px; }
+.bridge { margin: 22px 0 0; color: var(--soft); }
+.bridge a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 5px; }
+.sfig .fea { inset: 4% 4% 9%; width: 92%; height: 87%; }
+.sfig figcaption { position: absolute; left: 12px; bottom: 10px; font: 400 .72rem 'JetBrains Mono', monospace; color: var(--soft); }
 
 /* Socket designs in 3D */
 .s3d { display: grid; grid-template-columns: 1.5fr 1fr; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 70%, rgba(143, 216, 255, .08), transparent 65%), var(--navy); }
@@ -340,3 +351,10 @@ html.motion .stages { align-content: center; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+.c-mj { stroke: var(--amber, #ffb454); stroke-dasharray: 5 3; }
+.c-free { stroke: var(--soft); stroke-dasharray: 1.5 3; opacity: .8; }
+.gait-mode { margin: 2px 0 4px; }
+
+/* Stress plot sweeps in when the Design step is active */
+html.motion .sfig .fea { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.16, 1, .3, 1) .2s; }
+html.motion .stage.on .sfig .fea { clip-path: inset(0 0 0 0); }

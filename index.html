@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hovig Melkonyants · Biomedical Engineer</title>
-<meta name="description" content="Hovig Melkonyants is a biomedical engineering student at UTS building toward a career in bionics: implants, bioprinted tissue, biosignals and embedded devices.">
+<meta name="description" content="Hovig Melkonyants is a final-year Biomedical Engineering (Honours) student at UTS building toward bionic limbs, prosthetic interfaces and rehabilitation technology.">
 <meta property="og:title" content="Hovig Melkonyants · Biomedical Engineer">
 <meta property="og:description" content="Biomedical engineering student at UTS building toward bionics. Projects across implants, biomaterials and biosignals.">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <script src="/assets/vendor/lenis.min.js" defer></script>
 <script type="module" src="/app.js"></script>
 <script type="module" src="/motion.js"></script>
-<script type="module" src="/orbit.js"></script>
+<script type="module" src="/concepts.js"></script>
 <script type="module" src="/sockets.js"></script>
 <script type="module" src="/models.js"></script>
 <script type="module" src="/sim.js"></script>
@@ -54,7 +54,7 @@
       <div class="copy">
         <p class="kicker">Turning disability to capability.</p>
         <h1>Hovig<span class="o">Melkonyants</span></h1>
-        <p class="lede">Biomedical engineer training across every stage of a bionic limb: <b>scanning, design, materials and the signals that drive it.</b></p>
+        <p class="lede">Final-year Biomedical Engineering (Honours) student at UTS, working where <b>mechanical design, embedded sensing and signal analysis meet the human body.</b></p>
         <p class="status mono"><b>&gt;_</b> Prosthesis for power in every stride<i class="cursor"></i></p>
         <div class="actions">
           <a class="btn p" href="#projects">See the projects</a>
@@ -72,22 +72,23 @@
   <h2>Why bionics</h2>
   <div class="poster">
     <div>
-      <h3>Aim</h3>
-      <p>A career in bionic limbs, prosthetic interfaces and rehabilitation engineering.</p>
-      <p>It's personal: a close family member has lived with lower-limb paralysis from poliomyelitis. That's why I work on technology that gives people back mobility, independence and quality of life.</p>
-      <p>My strongest interest is movement and balance disorders: work where mechanical design, embedded systems and signal analysis meet the body.</p>
+      <h3>Who I am</h3>
+      <p>A final-year Biomedical Engineering (Honours) student at UTS, working where mechanical design, embedded sensing and signal analysis meet the human body.</p>
+      <h3>What drives me</h3>
+      <p>I want to build bionic limbs, prosthetic interfaces and rehabilitation technology that give people back mobility, independence and quality of life.</p>
+      <p>It's personal: a close family member lives with lower-limb paralysis from polio.</p>
     </div>
     <div>
-      <h3>Methods</h3>
-      <p>Research at the University of Sydney linking pin-on-disc friction measurements to 3D Slicer segmentation of artificial-joint wear surfaces.</p>
-      <p>Literature work on prosthetic sockets, osseointegration and AI in prosthetic design. FEA and lattice design, DLP bioprinting, analogue and embedded electronics.</p>
+      <h3>What I've done so far</h3>
+      <p>Research into prosthetic sockets, osseointegration and AI in prosthetic design.</p>
+      <p>Hands-on projects in joint-wear analysis, patient-specific implants, bioprinted tendon scaffolds, ECG and physiological sensing, and 3D printing.</p>
       <p>Six months testing and repairing equipment to AS/NZS 3551 at Royal Prince Alfred and Concord hospitals.</p>
       <h3>Education</h3>
       <div class="edu" data-list="education" aria-live="polite"></div>
     </div>
     <aside class="focus" aria-labelledby="focus-h">
       <h3 id="focus-h">Research focus</h3>
-      <img src="/assets/concepts/transtibial-blueprint.webp" alt="" width="226" height="465">
+      <img src="/assets/concepts3d/osseointegration.webp" alt="" width="226" height="301">
       <ol>
         <li>Wearable sensing for gait and movement analysis</li>
         <li>Smart prosthetic sockets and device–tissue interaction</li>
@@ -104,20 +105,20 @@
   <p class="sub">A bionic limb passes through four kinds of engineering. I've done real work at each one.</p>
   <div class="stages">
     <article class="stage">
-      <figure class="sfig"><img src="/assets/concepts/scan-setup.webp" alt="Sketch of a person with a transtibial prosthesis standing beside a scanner" loading="lazy"><img class="inset" src="/assets/concepts/limb-scan.webp" alt="" loading="lazy"></figure>
-      <div class="stxt"><span class="no">01 · Scan</span><h3>Imaging &amp; measurement</h3><p>Capture the residual limb, then segment it. I use 3D Slicer and ImageJ to turn surface images into measured area and volume.</p><a href="#project-wear-prediction-artificial-joints">Artificial-joint wear study</a></div>
+      <figure class="sfig"><img src="/assets/concepts3d/scan-rectify-lg.webp" alt="CAD model of a residual limb inside a scanner ring, with arrows for where the socket is carved and built up" width="900" height="1200" loading="lazy"></figure>
+      <div class="stxt"><span class="no">01 · Scan</span><h3>Imaging &amp; measurement</h3><p>Capture the residual limb, then measure it. I use 3D Slicer and ImageJ to turn images into area and volume, the same step that sets a socket's millimetre carves.</p><a href="#project-wear-prediction-artificial-joints">Artificial-joint wear study</a></div>
     </article>
     <article class="stage">
-      <figure class="sfig"><img src="/assets/concepts/socket-detail.webp" alt="Cut-away sketch of a prosthetic socket" loading="lazy"><img class="inset" src="/assets/concepts/lattice-disc.webp" alt="" loading="lazy"></figure>
-      <div class="stxt"><span class="no">02 · Design</span><h3>CAD &amp; simulation</h3><p>Shape the socket and the structure behind it. Voronoi lattices in nTopology, FEA under standard loading.</p><a href="#project-spinal-fusion-cage">Spinal cage, −33% peak stress</a></div>
+      <figure class="sfig"><img class="fea" src="/assets/concepts3d/keel-stress.webp" alt="Finite-element stress plot of a carbon foot keel under a 1 kN toe load, peaking where it is clamped" width="1600" height="1320" loading="lazy"><figcaption>von Mises, 0–265 MPa · deformation exaggerated</figcaption></figure>
+      <div class="stxt"><span class="no">02 · Design</span><h3>CAD &amp; simulation</h3><p>Model the part, then load it. I pushed 1 kN up under the toe of my foot keel: 265 MPa peak at the clamp, a safety factor of about 2.3 for carbon fibre, 14 mm of toe travel. The first version peaked at 3 GPa, so I fixed the joint.</p><a href="#project-spinal-fusion-cage">Spinal cage, −33% peak stress</a></div>
     </article>
     <article class="stage">
-      <figure class="sfig"><img src="/assets/concepts/segmented-cover.webp" alt="Sketch of a segmented 3D-printed leg cover" loading="lazy"><img class="inset" src="/assets/concepts/lattice-cover.webp" alt="" loading="lazy"></figure>
-      <div class="stxt"><span class="no">03 · Build</span><h3>Materials &amp; making</h3><p>Print it and test it. FDM for structure, DLP bioprinting in PEGDA for soft tissue.</p><a href="#project-tendon-compliant-mechanism">Tendon scaffold</a></div>
+      <figure class="sfig"><img src="/assets/concepts3d/printed-socket-test-lg.webp" alt="CAD model of a 3D-printed socket in an ISO 10328 test rig with an offset load line" width="900" height="1200" loading="lazy"></figure>
+      <div class="stxt"><span class="no">03 · Build</span><h3>Materials &amp; making</h3><p>Print it and test it. FDM for structure, DLP bioprinting in PEGDA for soft tissue, and standard load tests like ISO 10328 to say whether it holds.</p><a href="#project-tendon-compliant-mechanism">Tendon scaffold</a></div>
     </article>
     <article class="stage">
-      <figure class="sfig"><img src="/assets/concepts/transtibial-blueprint.webp" alt="Blueprint of a complete transtibial prosthesis" loading="lazy"><img class="inset" src="/assets/concepts/foot-detail.webp" alt="" loading="lazy"></figure>
-      <div class="stxt"><span class="no">04 · Move</span><h3>Signals &amp; control</h3><p>Make it respond. ECG front-ends, a pulse oximeter and STM32 firmware: the electronics a powered limb runs on.</p><a href="#project-ecg-analogue-front-end">ECG front-end, 4,986 V/V</a></div>
+      <figure class="sfig"><img src="/assets/concepts3d/impedance-control-lg.webp" alt="Model of a prosthetic joint with a spring and damper, the basis of impedance control" width="900" height="1200" loading="lazy"></figure>
+      <div class="stxt"><span class="no">04 · Move</span><h3>Signals &amp; control</h3><p>Make it respond. ECG front-ends, a pulse oximeter and STM32 firmware: the sensing and electronics a powered limb runs on.</p><a href="#project-ecg-analogue-front-end">ECG front-end, 4,986 V/V</a></div>
     </article>
   </div>
   <div class="rail" aria-hidden="true"><i></i></div>
@@ -125,28 +126,89 @@
 
 <section class="grid" id="concepts"><div class="wrap">
   <h2>Lower-limb concepts</h2>
-  <p class="sub">Concept sketches for each part of a lower-limb prosthesis: scan, socket, cover, pylon and foot. Pick a view; hover a card to stop the ring.</p>
-  <div class="orbit-modes" role="group" aria-label="Gallery view">
-    <button class="chip" type="button" data-mode="flat" aria-pressed="true">Flat</button>
-    <button class="chip" type="button" data-mode="tilt" aria-pressed="false">Tilt</button>
-    <button class="chip" type="button" data-mode="ring" aria-pressed="false">Ring</button>
-    <button class="chip" type="button" data-mode="gallery" aria-pressed="false">Gallery</button>
+  <p class="sub">Twelve ideas that together cover a whole lower-limb prosthesis, from the socket to the nervous system. I modelled each one in CAD from the research behind it. Open a card for the numbers and the source.</p>
+  <div class="orbit-modes" role="group" aria-label="Filter concepts by system">
+    <button class="chip" type="button" data-sys="all" aria-pressed="true">All 12</button>
+    <button class="chip" type="button" data-sys="interface" aria-pressed="false">Socket &amp; bone</button>
+    <button class="chip" type="button" data-sys="joint" aria-pressed="false">Knee &amp; foot</button>
+    <button class="chip" type="button" data-sys="control" aria-pressed="false">Sensing &amp; control</button>
+    <button class="chip" type="button" data-sys="digital" aria-pressed="false">Digital workflow</button>
   </div>
-  <div class="orbit">
-    <figure class="orbit-card"><img src="/assets/concepts/transtibial-blueprint.webp" alt="Blueprint of a transtibial prosthesis" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/scan-setup.webp" alt="Residual-limb scanning setup" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/limb-scan.webp" alt="Residual limb on a scanner bed" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/lattice-cover.webp" alt="Lattice prosthetic leg cover" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/segmented-cover.webp" alt="Segmented leg cover" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/sport-socket.webp" alt="Running blade with socket" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/spring-pylon.webp" alt="Spring pylon concept" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/pylon-outline.webp" alt="Pylon outline sketch" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/brace-design.webp" alt="Knee-ankle-foot brace design" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/socket-detail.webp" alt="Socket detail" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/knee-detail.webp" alt="Knee joint detail" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/foot-detail.webp" alt="Prosthetic foot detail" loading="lazy"></figure>
-    <figure class="orbit-card"><img src="/assets/concepts/lattice-disc.webp" alt="Lattice cross-section" loading="lazy"></figure>
+  <div class="cgrid">
+    <article class="concept" data-sys="interface control">
+      <img src="/assets/concepts3d/adjustable-socket.webp" alt="CAD model of a socket with a dial, cables and a sensor patch" width="600" height="800" loading="lazy">
+      <span class="no">01 · Socket, sensing</span><h3>Adjustable socket with fit sensing</h3>
+      <p>Residual limbs shrink up to 35% after amputation and shift up to 6.5% during activity. Dial-tensioned panels and bladders restore fit; embedded sensors start to close the loop.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>Fit is lost at roughly 5–10% volume change</li><li>Review of 50 articles and 63 patents</li><li>5 of 34 studies reported adverse events</li></ul><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10626671/" target="_blank" rel="noopener">Baldock et al. 2023, J NeuroEng Rehabil</a></details>
+    </article>
+    <article class="concept" data-sys="interface">
+      <img src="/assets/concepts3d/suspension.webp" alt="Cutaway CAD model of a liner, pin-lock and vacuum pump in a socket" width="600" height="800" loading="lazy">
+      <span class="no">02 · Suspension</span><h3>Pin-lock to elevated vacuum</h3>
+      <p>Suspension runs from a simple pin-lock to elevated vacuum, where a pump holds up to −20 inHg between liner and socket and restarts after 4–6 inHg of loss.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>11 of 12 users lost less limb volume in at least one region with elevated vacuum</li></ul><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7443051" target="_blank" rel="noopener">Youngblood et al. 2020, Prosthet Orthot Int</a></details>
+    </article>
+    <article class="concept" data-sys="interface">
+      <img src="/assets/concepts3d/osseointegration.webp" alt="CAD model of a porous titanium stem in a femur with an adaptor through the skin" width="600" height="800" loading="lazy">
+      <span class="no">03 · Osseointegration</span><h3>Press-fit bone-anchored implant</h3>
+      <p>A porous titanium stem anchors in the femur and its adaptor exits through a skin opening, replacing the socket. A torsion fail-safe pin protects the bone.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>Six-minute walk 165 → 392 m (n = 10)</li><li>Loading starts at 20 kg on day 3, +5 kg a day</li><li>Infection rates reported from 18 to 63%</li></ul><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5372148" target="_blank" rel="noopener">Al Muderis et al. 2017, BMJ Open</a></details>
+    </article>
+    <article class="concept" data-sys="joint">
+      <img src="/assets/concepts3d/polycentric-knee.webp" alt="CAD model of a four-bar polycentric knee" width="600" height="800" loading="lazy">
+      <span class="no">04 · Knee</span><h3>Polycentric four-bar knee</h3>
+      <p>Four links put the knee's instant centre of rotation high and behind the load line, so it is stable in stance, then move it forward so the knee bends freely in swing.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>Elevated-centre designs drop it within about 5° of flexion</li><li>My own four-bar is in “From sketch to CAD”, with a MuJoCo swing study</li></ul><a href="https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2022.950110/full" target="_blank" rel="noopener">Liang et al. 2022, Frontiers</a></details>
+    </article>
+    <article class="concept" data-sys="joint control">
+      <img src="/assets/concepts3d/microprocessor-knee.webp" alt="CAD model of a knee with a hydraulic cylinder, valve and controller" width="600" height="800" loading="lazy">
+      <span class="no">05 · Knee</span><h3>Microprocessor hydraulic knee</h3>
+      <p>A controller switches hydraulic valves: high resistance in stance, low in swing. A 2022 meta-analysis found fewer falls among limited community walkers.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>Falls: standardised mean difference −0.59</li><li>Hydraulic damping rises with velocity squared</li></ul><a href="https://pubmed.ncbi.nlm.nih.gov/34694952/" target="_blank" rel="noopener">Hahn et al. 2022</a></details>
+    </article>
+    <article class="concept" data-sys="joint">
+      <img src="/assets/concepts3d/tunable-foot.webp" alt="CAD model of a carbon foot with stacked leaf springs and a lock" width="600" height="800" loading="lazy">
+      <span class="no">06 · Ankle-foot</span><h3>Keel stiffness, fixed to tunable</h3>
+      <p>Carbon keels store energy in stance and return it at push-off. Quasi-passive feet now lock leaf springs together to retune stiffness for each walking speed.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>352–479 N·m/rad in a 945 g foot</li><li>My own keel stress study is in “From scan to stride”</li></ul><a href="https://www.media.mit.edu/publications/variable-stiffness-prosthesis-improves-biomechanics-of-walking-across-speeds-compared-to-a-passive-device/" target="_blank" rel="noopener">MIT Media Lab, T-Mech 2024</a></details>
+    </article>
+    <article class="concept" data-sys="joint control">
+      <img src="/assets/concepts3d/powered-ankle.webp" alt="CAD model of a powered ankle with motor, ball screw and series spring" width="600" height="800" loading="lazy">
+      <span class="no">07 · Ankle-foot</span><h3>Powered ankle with series spring</h3>
+      <p>A motor and ball screw in series with a carbon spring add the push-off work a passive foot can't: about 0.20 J/kg at 1.25 m/s, matching an intact ankle.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>About 2 kg</li><li>About 8% lower metabolic cost than a passive foot</li></ul><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3234569" target="_blank" rel="noopener">Herr &amp; Grabowski 2012</a></details>
+    </article>
+    <article class="concept" data-sys="control">
+      <img src="/assets/concepts3d/impedance-control.webp" alt="Model of a joint with a spring and damper for impedance control" width="600" height="800" loading="lazy">
+      <span class="no">08 · Control</span><h3>Gait-state impedance control</h3>
+      <p>Each gait phase sets a joint's stiffness, damping and rest angle: τ = −k(θ − θ<sub>eq</sub>) − bθ̇. Adding EMG to the mode classifier nearly halves its errors.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>Mode-recognition error 14.1% → 7.9% with EMG</li><li>Phase-variable control lets thigh motion set the timing</li></ul><a href="https://jamanetwork.com/journals/jama/fullarticle/2319162" target="_blank" rel="noopener">Hargrove et al. 2015, JAMA</a></details>
+    </article>
+    <article class="concept" data-sys="control interface">
+      <img src="/assets/concepts3d/neural-interface.webp" alt="CAD model of paired muscles with electrodes and wires routed through bone" width="600" height="800" loading="lazy">
+      <span class="no">09 · Neural interface</span><h3>Paired muscles, wires through bone</h3>
+      <p>Surgery pairs residual muscles so they keep their stretch signals, and EMG drives a powered ankle continuously. A femoral implant now routes 16 electrode wires out through bone.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>7 paired-muscle vs 7 standard amputations (2024)</li><li>Bone-routed wires: 2 users (2025)</li></ul><a href="https://link.springer.com/10.1038/s41591-024-02994-9" target="_blank" rel="noopener">Song, Herr et al. 2024, Nature Medicine</a></details>
+    </article>
+    <article class="concept" data-sys="digital">
+      <img src="/assets/concepts3d/scan-rectify.webp" alt="CAD model of a residual limb inside a scanner ring with rectification arrows" width="600" height="800" loading="lazy">
+      <span class="no">10 · Digital</span><h3>Scan, rectify, predict</h3>
+      <p>A scan digitises the limb, then the prosthetist carves and builds millimetre changes, like a median 5.8 mm patellar-tendon carve. Machine learning now predicts them.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>Measured across 163 CAD/CAM sockets</li><li>Prediction error 1.24 mm (preprint)</li><li>Scan repeatability 129 mL on living limbs</li></ul><a href="https://www.frontiersin.org/articles/10.3389/fresc.2024.1354069" target="_blank" rel="noopener">Dickinson et al. 2024</a></details>
+    </article>
+    <article class="concept" data-sys="digital interface">
+      <img src="/assets/concepts3d/fe-layers.webp" alt="Half-section CAD model of bone, soft tissue, liner and socket layers" width="600" height="800" loading="lazy">
+      <span class="no">11 · Digital</span><h3>Finite-element and shape models</h3>
+      <p>FE models stack bone, soft tissue, liner and socket to map pressure at the interface. An open shape model built from 33 scanned limbs gives population-wide test shapes.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>Soft tissue 13.75–200 kPa, friction μ 0.3–0.7</li><li>Shape modes explain 52% and 17% of variance</li></ul><a href="https://www.cambridge.org/core/product/3F3A243D8DBAB01D21281BFCEDF9608F/core-reader" target="_blank" rel="noopener">Sunderland, Dickinson et al. 2025</a></details>
+    </article>
+    <article class="concept" data-sys="digital">
+      <img src="/assets/concepts3d/printed-socket-test.webp" alt="CAD model of a printed socket in an ISO 10328 test rig with an offset load line" width="600" height="800" loading="lazy">
+      <span class="no">12 · Manufacturing</span><h3>3D-printed socket under ISO 10328</h3>
+      <p>Printed sockets mostly pass ISO 10328's P5 static level, above 4,025 N, but mostly fail at P8: they crack at the distal end or lose the pyramid.</p>
+      <details><summary>Numbers &amp; source</summary><ul><li>P5: 10 pass, 5 fail. P8: 1 of 15 pass</li><li>Failures: 50% distal end, 40% pyramid</li></ul><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9550041/" target="_blank" rel="noopener">Kim et al. 2022, PLoS ONE</a></details>
+    </article>
   </div>
+  <p class="bridge">Cards 01, 02 and 11 all meet at the socket, the part that touches the body. <a href="#sockets">Next: four socket shapes in 3D ↓</a></p>
 </div></section>
 
 <section id="sockets"><div class="wrap">
@@ -190,7 +252,12 @@
     <div class="gait-panel">
       <h3>Gait simulation</h3>
       <p>The four-bar knee is solved exactly every frame, so the cyan point is the knee's real centre of rotation for this geometry. High above the knee at heel strike, it keeps the leg straight under load; it drops as the knee bends for swing. The hip, knee and foot follow illustrative curves shaped after normal walking data.</p>
-      <svg class="gait-chart" role="img" aria-label="Knee flexion across one gait cycle, with the current point marked"></svg>
+      <p>Swing is also run as physics in <a href="https://github.com/hovigmelk-gif/academic-portfolio/tree/main/cad/sim">MuJoCo</a>: the same leg, hip driven, knee left to swing under gravity. A free knee (dotted) swings to 72° and is still bent 36° at heel strike. With a swing damper and an extension spring tuned in a sweep (dashed), it peaks at 52° and straightens just in time.</p>
+      <div class="orbit-modes gait-mode" role="group" aria-label="Knee in swing">
+        <button class="chip" type="button" data-src="curve" aria-pressed="true">Gait curve</button>
+        <button class="chip" type="button" data-src="mujoco" aria-pressed="false">MuJoCo swing</button>
+      </div>
+      <svg class="gait-chart" role="img" aria-label="Knee flexion across one gait cycle: the gait curve, the MuJoCo swing with a tuned damper (dashed) and with a free knee (dotted), with the current point marked"></svg>
       <p class="gait-read mono" aria-live="off"></p>
       <div class="gait-ctl">
         <button class="chip gait-play" type="button" aria-pressed="true">Pause</button>

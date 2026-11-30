@@ -60,7 +60,8 @@ def receiver_body():
 
 def keel_profile():
     """C-shaped carbon keel in the X-Z plane: pylon mount, curved ankle, long forefoot spring, heel spring."""
-    keel = bd.trace(bd.Spline((0, 95), (2, 60), (18, 30), (60, 13), (120, 8), (178, 5)), line_width=KEEL_T)
+    # The keel runs 13 mm up into the mount: FEA showed a keel that only touched the mount peaking at 3 GPa.
+    keel = bd.trace(bd.Spline((0, 108), (1, 90), (2, 60), (18, 30), (60, 13), (120, 8), (178, 5)), line_width=KEEL_T)
     heel = bd.trace(bd.Spline((22, 26), (-10, 14), (-52, 6)), line_width=KEEL_T * 0.8)
     return keel + heel
 
@@ -68,16 +69,16 @@ def keel_profile():
 def esr_foot_body():
     """Energy-storing-and-returning foot: the keel flexes in stance and springs back at push-off."""
     face = keel_profile()
-    keel = bd.Rot(90, 0, 0) * bd.extrude(face, amount=FOOT_W / 2, both=True)
+    keel = bd.Pos(0, FOOT_W / 2, 0) * bd.Rot(90, 0, 0) * bd.extrude(face, amount=FOOT_W)   # one way: no seam at y=0 (FEA meshes it)
     mount = bd.Pos(0, 0, 95) * bd.Box(36, 44, 18, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
     body = keel + mount
     body.label, body.color = "esr_foot", CARBON
     return body
 
 
-def socket_body(length=200.0):
+def socket_body(length=200.0, sections=None):
     """Transtibial socket: elliptical sections lofted from the distal end, hollowed to a 4 mm wall."""
-    sections = [(0, 20, 18), (30, 31, 28), (110, 45, 39), (length, 56, 48)]
+    sections = sections or [(0, 20, 18), (30, 31, 28), (110, 45, 39), (length, 56, 48)]
     outer = bd.loft([bd.Plane.XY.offset(z) * bd.Ellipse(a, b) for z, a, b in sections])
     body = bd.offset(outer, amount=-4, openings=outer.faces().sort_by(bd.Axis.Z)[-1])
     plate = bd.Pos(0, 0, -10) * bd.Cylinder(26, 14, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))

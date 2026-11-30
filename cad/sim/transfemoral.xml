@@ -1,0 +1,70 @@
+<mujoco model="transfemoral">
+  <compiler angle="radian" meshdir="assets"/>
+
+  <option integrator="implicitfast"/>
+
+  <size nkey="1"/>
+
+  <default>
+    <default class="transfemoral">
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="pelvis" content_type="model/stl" file="transfemoral_pelvis.stl"/>
+    <mesh name="thigh" content_type="model/stl" file="transfemoral_thigh.stl"/>
+    <mesh name="anterior_link" content_type="model/stl" file="transfemoral_anterior_link.stl"/>
+    <mesh name="shank" content_type="model/stl" file="transfemoral_shank.stl"/>
+    <mesh name="posterior_link" content_type="model/stl" file="transfemoral_posterior_link.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" childclass="transfemoral" pos="0 0 0.943">
+      <inertial pos="0 0 0.02" mass="1" diaginertia="0.00176667 0.000666667 0.00216667"/>
+      <geom name="pelvis" class="visual" quat="1 0 0 0" type="mesh" rgba="0.352942 0.419607 0.501961 1" mesh="pelvis"/>
+      <body name="thigh" quat="0.5 0.5 0.5 -0.5">
+        <inertial pos="0.18475 0.000997128 6.94728e-08" quat="1 -2.01258e-07 3.27463e-07 1.05611e-05" mass="6" diaginertia="0.0149761 0.0827705 0.0841352"/>
+        <joint name="hip" range="-0.523599 0.785398"/>
+        <geom name="thigh" class="visual" pos="0.43 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.788235 0.843137 0.917647 1" mesh="thigh"/>
+        <body name="anterior_link" pos="0.378 0.008 0" quat="0 0 1 0">
+          <inertial pos="-0.026 0.007 0" quat="0.701002 0.701002 -0.0927149 -0.0927149" mass="0.06" diaginertia="1.22e-06 1.5e-05 1.522e-05"/>
+          <joint name="knee_ant_top" solreflimit="0.004" stiffness="3.75" range="0 1.47" damping="0.9" limited="true"/>
+          <geom name="anterior_link" class="visual" pos="-0.052 -0.008 0" quat="0 0.707107 0.707107 0" type="mesh" rgba="0.560784 0.847059 1 1" mesh="anterior_link"/>
+          <body name="shank" pos="-0.052 0.014 0" quat="0.707107 0 0 -0.707107">
+            <inertial pos="-0.0100055 -0.352576 -6.24709e-09" quat="5.32675e-08 -0.751109 -0.660178 4.40252e-08" mass="1.45" diaginertia="0.00250829 0.0541073 0.0561705"/>
+            <joint name="knee_ant_bottom" range="-6.28319 6.28319"/>
+            <geom name="shank" class="visual" pos="0.022 -0.513 0" quat="0 0 -0.707107 -0.707107" type="mesh" rgba="0.168629 0.231372 0.321568 1" mesh="shank"/>
+            <site name="knee_post_bottom/2" pos="0.042 0 0" quat="0.707107 0 0 0.707107"/>
+            <site name="knee_post_bottom/2_axis" pos="0.042 0 0.1" quat="0.707107 0 0 0.707107"/>
+          </body>
+        </body>
+        <body name="posterior_link" pos="0.385 -0.01 0" quat="0 0 1 0">
+          <inertial pos="-0.0225 -0.005 0" quat="0.551573 -0.442456 -0.551573 -0.442456" mass="0.06" diaginertia="9.96185e-06 9.96567e-06 1.89843e-05"/>
+          <joint name="knee_post_top" range="-6.28319 6.28319"/>
+          <geom name="posterior_link" class="visual" pos="-0.045 0.01 0" quat="0.5 0.5 0.5 0.5" type="mesh" rgba="0.560784 0.847059 1 1" mesh="posterior_link"/>
+          <site name="knee_post_bottom/1" pos="-0.045 -0.01 0"/>
+          <site name="knee_post_bottom/1_axis" pos="-0.045 -0.01 0.1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <connect name="knee_post_bottom" site1="knee_post_bottom/1" site2="knee_post_bottom/2" solref="0.004"/>
+    <connect name="knee_post_bottom/axis" site1="knee_post_bottom/1_axis" site2="knee_post_bottom/2_axis" solref="0.004"/>
+  </equality>
+
+  <actuator>
+    <general name="hip" joint="hip" ctrlrange="-0.523599 0.785398" input="pos" biastype="affine" gainprm="4000" biasprm="0 -4000 -69.8638"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home"/>
+  </keyframe>
+</mujoco>

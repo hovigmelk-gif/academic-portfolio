@@ -1,0 +1,6 @@
+{
+  "fixtures": [{"faces": ["esr_keel/f:esr_foot_fea.body~561baf0d7690"], "type": "fixed"}],
+  "loads": [{"faces": ["esr_keel/f:esr_foot_fea.keel~f6ba12f64342"], "type": "force", "vector_N": [0, 0, 1000]}],
+  "material": {"name": "CFRP quasi-isotropic (approx.)", "E_MPa": 70000, "nu": 0.1, "yield_MPa": 600, "density_t_per_mm3": 1.6e-9},
+  "margin": 2
+}

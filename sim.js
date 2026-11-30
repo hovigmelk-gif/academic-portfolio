@@ -16,6 +16,10 @@ if (root) {
   const HIP = [22, 20, 14, 7, 0, -8, -5, 8, 20, 24, 22];      // thigh flexion from vertical
   const KNEE = [2, 4, 3, 1, 0, 6, 32, 58, 48, 18, 2];          // prosthetic knee: near-straight stance
   const FOOT = [0, -6, 0, 4, 8, 10, 2, -2, 0, 0, 0];           // keel deflection read as ankle angle
+  // MuJoCo swing (cad/swing.py -> cad/sim/swing.json): knee flexion every 1% from toe-off (60%) to heel strike,
+  // with the tuned damper and spring, and with a free knee.
+  const MJ = [32.0, 33.7, 35.3, 37.2, 39.4, 41.6, 43.8, 45.8, 47.5, 49.0, 50.2, 51.0, 51.5, 51.8, 51.9, 51.8, 51.5, 50.9, 50.0, 48.9, 47.5, 45.8, 43.7, 41.5, 39.0, 36.3, 33.5, 30.6, 27.6, 24.6, 21.5, 18.5, 15.6, 12.6, 9.7, 6.9, 4.3, 1.8, -0.5, -2.1, -2.5];
+  const MJ_FREE = [32.0, 33.8, 35.6, 37.9, 40.6, 43.5, 46.4, 49.3, 52.1, 54.8, 57.3, 59.5, 61.5, 63.4, 65.2, 66.8, 68.3, 69.6, 70.6, 71.4, 71.9, 72.1, 72.1, 71.7, 71.2, 70.3, 69.3, 68.0, 66.5, 64.9, 63.0, 61.0, 58.9, 56.5, 53.9, 51.1, 48.1, 45.1, 42.0, 38.8, 35.6];
   const curve = (k, p) => { // periodic Catmull-Rom
     const x = (((p % 1) + 1) % 1) * 10, i = Math.floor(x), t = x - i, v = (j) => k[((j % 10) + 10) % 10];
     const [a, b, c, d] = [v(i - 1), v(i), v(i + 1), v(i + 2)];
@@ -41,6 +45,10 @@ if (root) {
     for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2, q = pose(a0 - m); if (!q || q.flex > target) hi = m; else lo = m; }
     return pose(a0 - lo);
   }
+  const STANCE = 0.6;
+  let src = "curve";
+  const swingAt = (arr, p) => { const x = (p - STANCE) * 100, i = Math.min(39, Math.floor(x)), t = x - i; return arr[i] + (arr[i + 1] - arr[i]) * t; };
+  const kneeAt = (p) => Math.max(0, src === "mujoco" && p >= STANCE ? swingAt(MJ, p) : curve(KNEE, p));
   const icrOf = (A, P) => {
     const [x1, z1] = Ga, [x2, z2] = A, [x3, z3] = Gp, [x4, z4] = P;
     const den = (x1 - x2) * (z3 - z4) - (z1 - z2) * (x3 - x4), t = ((x1 - x3) * (z3 - z4) - (z1 - z3) * (x3 - x4)) / den;
@@ -55,7 +63,7 @@ if (root) {
   const rot = (p, a, o = [0, 0]) => { const c = Math.cos(a), s = Math.sin(a), x = p[0] - o[0], y = p[1] - o[1]; return [o[0] + c * x - s * y, o[1] + s * x + c * y]; };
 
   function frame(p) {
-    const phi = (curve(HIP, p) * Math.PI) / 180, k = knee(Math.max(0, curve(KNEE, p))), foot = (curve(FOOT, p) * Math.PI) / 180;
+    const phi = (curve(HIP, p) * Math.PI) / 180, k = knee(kneeAt(p)), foot = (curve(FOOT, p) * Math.PI) / 180;
     const thighToWorld = (q) => rot([q[0] - HIP_T[0], q[1] - HIP_T[1]], phi);           // hip at origin
     const shankToThigh = (q) => { const r = rot([q[0] - k.A[0], q[1] - k.A[1]], -k.flex); return [r[0] + Ta[0], r[1] + Ta[1]]; };
     const shankToWorld = (q) => thighToWorld(shankToThigh(q));
@@ -66,8 +74,8 @@ if (root) {
 
   // Hip height: the foot carries the body in stance; in swing the hip eases back to its heel-strike height.
   const SAMPLES = 200, hipY = new Float32Array(SAMPLES + 1);
-  for (let i = 0; i <= SAMPLES; i++) hipY[i] = -lowest(frame(i / SAMPLES));
-  const STANCE = 0.6;
+  const sampleHip = () => { for (let i = 0; i <= SAMPLES; i++) hipY[i] = -lowest(frame(i / SAMPLES)); };
+  sampleHip();
   const hipAt = (p) => {
     const i = Math.round(p * SAMPLES);
     if (p <= STANCE) return hipY[i];
@@ -109,6 +117,9 @@ if (root) {
   el("text", { x: CW * STANCE + 6, y: 14, class: "c-text" }, chart).textContent = "SWING";
   const line = []; for (let i = 0; i <= 100; i++) line.push([(i / 100) * CW, CH - (Math.max(0, curve(KNEE, i / 100)) / kmax) * CH]);
   el("polyline", { points: pts(line), class: "c-line" }, chart);
+  const swingLine = (arr, cls) => el("polyline", { points: pts(arr.map((v, i) => [((60 + i) / 100) * CW, CH - (Math.max(0, v) / kmax) * CH])), class: cls }, chart);
+  swingLine(MJ_FREE, "c-line c-free");
+  swingLine(MJ, "c-line c-mj");
   for (const [v, y] of [[0, CH], [60, CH - (60 / kmax) * CH]]) el("text", { x: CW - 4, y: y - 3, class: "c-text c-r" }, chart).textContent = v + "°";
   el("text", { x: 0, y: CH + 16, class: "c-text" }, chart).textContent = "KNEE FLEXION OVER ONE GAIT CYCLE";
   const cursor = el("line", { y1: 0, y2: CH, class: "c-cursor" }, chart);
@@ -133,10 +144,10 @@ if (root) {
     icrLabel.textContent = "ICR";
     keel.setAttribute("points", pts(KEEL.map(F))); heel.setAttribute("points", pts(HEEL.map(F)));
     const h = W(f.thighToWorld(HIP_T)); hipDot.setAttribute("cx", h[0]); hipDot.setAttribute("cy", h[1]);
-    const kf = Math.max(0, curve(KNEE, p));
+    const kf = kneeAt(p);
     cursor.setAttribute("x1", p * CW); cursor.setAttribute("x2", p * CW);
     dot.setAttribute("cx", p * CW); dot.setAttribute("cy", CH - (kf / kmax) * CH);
-    read.textContent = `${Math.round(p * 100)}% of cycle · ${p < STANCE ? "stance" : "swing"} · knee ${kf.toFixed(0)}° · ICR ${ic[1].toFixed(0)} mm above the knee`;
+    read.textContent = `${Math.round(p * 100)}% of cycle · ${p < STANCE ? "stance" : src === "mujoco" ? "swing (MuJoCo)" : "swing"} · knee ${kf.toFixed(0)}° · ICR ${ic[1].toFixed(0)} mm above the knee`;
     slider.value = Math.round(p * 1000);
   }
 
@@ -150,6 +161,11 @@ if (root) {
     raf = running && visible ? requestAnimationFrame(tick) : 0;
   }
   function loop() { if (!raf && running && visible) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  root.querySelectorAll("[data-src]").forEach((b, _, all) => b.addEventListener("click", () => {
+    src = b.dataset.src;
+    all.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    sampleHip(); draw(p);
+  }));
   play.addEventListener("click", () => setRun(!running));
   slider.addEventListener("input", () => { p = slider.value / 1000; setRun(false); draw(p); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; loop(); }).observe(svg);

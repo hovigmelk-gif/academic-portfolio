@@ -58,6 +58,19 @@ if (gsap && ScrollTrigger && Lenis && !matchMedia("(prefers-reduced-motion: redu
     });
     setStage(0);
 
+    // Section titles wipe in from the left as they reach the reader.
+    gsap.utils.toArray("main h2").forEach((h) => gsap.fromTo(h, { clipPath: "inset(0 100% 0 0)" }, {
+      clipPath: "inset(0 0% 0 0)", ease: "none",
+      scrollTrigger: { trigger: h, start: "top 92%", end: "top 62%", scrub: 0.6 },
+    }));
+
+    // Concept cards rise in rows as the grid scrolls up.
+    gsap.set(".concept", { autoAlpha: 0, y: 40 });
+    ScrollTrigger.batch(".concept", {
+      start: "top 90%", once: true,
+      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out", overwrite: true }),
+    });
+
     return () => { root.classList.remove("motion"); setStage(-1); };
   });
 }
