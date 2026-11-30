@@ -22,6 +22,8 @@
 <script type="module" src="/motion.js"></script>
 <script type="module" src="/orbit.js"></script>
 <script type="module" src="/sockets.js"></script>
+<script type="module" src="/models.js"></script>
+<script type="module" src="/sim.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,6 +42,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#approach">Approach</a></li>
         <li><a href="#sockets">Sockets</a></li>
+        <li><a href="#cad">CAD</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -160,6 +163,45 @@
       </div>
       <div class="s3d-info" aria-live="polite"></div>
     </div>
+  </div>
+</div></section>
+
+<section class="grid" id="cad"><div class="wrap">
+  <h2>From sketch to CAD</h2>
+  <p class="sub">The concept sketches, modelled as parts in build123d, beside three open models for comparison. Then the four-bar knee walking, and two of the parts drawn for manufacture.</p>
+  <div class="s3d">
+    <div class="s3d-stage"><canvas id="model-canvas" aria-label="3D view of the selected prosthesis model"></canvas><p class="s3d-note mono">Loading 3D view…</p></div>
+    <div class="s3d-panel">
+      <div class="orbit-modes" role="group" aria-label="Model">
+        <button class="chip" type="button" data-model="0" aria-pressed="true">Transtibial leg</button>
+        <button class="chip" type="button" data-model="1" aria-pressed="false">Spring pylon</button>
+        <button class="chip" type="button" data-model="2" aria-pressed="false">Four-bar knee</button>
+        <button class="chip" type="button" data-model="3" aria-pressed="false">Coupler</button>
+        <button class="chip" type="button" data-model="4" aria-pressed="false">Residual limb</button>
+        <button class="chip" type="button" data-model="5" aria-pressed="false">Socket brim</button>
+      </div>
+      <div class="m-info s3d-info" aria-live="polite"></div>
+      <p class="credit">Open models, converted for the web: quick-change coupler by Matt Kelly (NIH 3D, CC BY-SA 4.0); residual limb from OpenLimbTT (CC BY-SA 4.0); socket brim by I. Sterkenburg, Radboudumc (Zenodo, CC BY 4.0).</p>
+    </div>
+  </div>
+
+  <div class="gait" id="gait">
+    <div class="gait-stage"><svg class="gait-svg" role="img" aria-label="Side view of an above-knee prosthesis walking: four-bar knee, pylon and energy-storing foot, with the knee's instantaneous centre of rotation marked"></svg></div>
+    <div class="gait-panel">
+      <h3>Gait simulation</h3>
+      <p>The four-bar knee is solved exactly every frame, so the cyan point is the knee's real centre of rotation for this geometry. High above the knee at heel strike, it keeps the leg straight under load; it drops as the knee bends for swing. The hip, knee and foot follow illustrative curves shaped after normal walking data.</p>
+      <svg class="gait-chart" role="img" aria-label="Knee flexion across one gait cycle, with the current point marked"></svg>
+      <p class="gait-read mono" aria-live="off"></p>
+      <div class="gait-ctl">
+        <button class="chip gait-play" type="button" aria-pressed="true">Pause</button>
+        <input class="gait-range" type="range" min="0" max="1000" value="250" aria-label="Point in the gait cycle">
+      </div>
+    </div>
+  </div>
+
+  <div class="dwgs">
+    <figure><a href="/assets/drawings/pyramid_adapter.pdf"><img src="/assets/drawings/pyramid_adapter.webp" alt="Engineering drawing of the male pyramid adapter: top, front, right and isometric views with dimensions" width="1819" height="1287" loading="lazy"></a><figcaption>Male pyramid adapter · HM-PA-01 · PDF</figcaption></figure>
+    <figure><a href="/assets/drawings/esr_foot.pdf"><img src="/assets/drawings/esr_foot.webp" alt="Engineering drawing of the energy-storing foot keel: top, front, right and isometric views with dimensions" width="1819" height="1287" loading="lazy"></a><figcaption>Energy-storing foot keel · HM-FT-01 · PDF</figcaption></figure>
   </div>
 </div></section>
 

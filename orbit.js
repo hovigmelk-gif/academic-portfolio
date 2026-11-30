@@ -4,7 +4,7 @@
 const stage = document.querySelector(".orbit");
 if (stage) {
   const cards = [...stage.querySelectorAll(".orbit-card")];
-  const buttons = [...document.querySelectorAll(".orbit-modes button")];
+  const buttons = [...document.querySelectorAll(".orbit-modes button[data-mode]")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const rad = (d) => (d * Math.PI) / 180;
   const MODES = {

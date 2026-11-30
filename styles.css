@@ -185,14 +185,52 @@ html.motion .stages { align-content: center; }
 /* Socket designs in 3D */
 .s3d { display: grid; grid-template-columns: 1.5fr 1fr; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 70%, rgba(143, 216, 255, .08), transparent 65%), var(--navy); }
 .s3d-stage { position: relative; min-height: clamp(380px, 60vh, 600px); border-right: 1px solid var(--line); }
-#socket-canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; touch-action: pan-y; }
+.s3d-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; touch-action: pan-y; }
 .s3d-note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--soft); }
+.s3d-note[hidden] { display: none; }
 .s3d-panel { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 .s3d-info h3 { font: 600 1.6rem/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 8px 0 10px; }
 .s3d-info p { margin: 0 0 14px; color: var(--body); }
 .s3d-info ul { margin: 0; padding: 0; list-style: none; }
 .s3d-info li { padding: 10px 0 10px 18px; border-top: 1px solid var(--line); position: relative; color: var(--soft); font-size: .95rem; }
 .s3d-info li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 1px; background: var(--cyan); }
+
+/* From sketch to CAD: model viewer, gait simulation, drawings */
+#cad .s3d-info p { margin: 0; }
+.credit { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .78rem; line-height: 1.5; color: var(--soft); }
+.gait { display: grid; grid-template-columns: 1.5fr 1fr; margin-top: 24px; border: 1px solid var(--line); background: var(--navy); }
+.gait-stage { border-right: 1px solid var(--line); background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px; }
+.gait-svg { display: block; width: 100%; height: clamp(360px, 62vh, 600px); }
+.gait-panel { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.gait-panel h3 { font: 600 1.6rem/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0; }
+.gait-panel p { margin: 0; color: var(--body); }
+.gait-chart { width: 100%; height: auto; }
+.gait-read { color: var(--cyan); min-height: 2.6em; }
+.gait-ctl { display: flex; gap: 14px; align-items: center; }
+.gait-range { flex: 1; accent-color: var(--cyan); }
+.g-ground { stroke: var(--ink); stroke-width: 3; }
+.g-hatch { stroke: var(--line2); stroke-width: 2; }
+.g-socket { fill: rgba(201, 215, 234, .12); stroke: var(--body); stroke-width: 4; stroke-linejoin: round; }
+.g-metal { fill: #3b4d66; stroke: var(--body); stroke-width: 2.5; }
+.g-pylon { stroke: #2b3b52; stroke-width: 30; stroke-linecap: round; }
+.g-link { stroke: var(--cyan); stroke-width: 9; stroke-linecap: round; }
+.g-icr-line { stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 8 8; opacity: .7; }
+.g-icr { fill: var(--cyan); }
+.g-hip { fill: none; stroke: var(--warm); stroke-width: 4; }
+.g-pivot { fill: var(--deep); stroke: var(--ink); stroke-width: 2.5; }
+.g-keel { fill: none; stroke: #8a9bb0; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.g-label { font: 600 34px 'JetBrains Mono', monospace; fill: var(--cyan); }
+.c-stance { fill: rgba(143, 216, 255, .07); }
+.c-line { fill: none; stroke: var(--ink); stroke-width: 2; }
+.c-cursor { stroke: var(--cyan); stroke-width: 1; }
+.c-dot { fill: var(--cyan); }
+.c-text { font: 500 9px 'JetBrains Mono', monospace; fill: var(--soft); letter-spacing: .06em; }
+.c-r { text-anchor: end; }
+.dwgs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0 0; }
+.dwgs figure { margin: 0; border: 1px solid var(--line); background: var(--navy); padding: 12px; }
+.dwgs img { display: block; width: 100%; height: auto; background: #fff; }
+.dwgs a:hover img { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.dwgs figcaption { margin-top: 10px; font: 500 .8rem 'JetBrains Mono', monospace; color: var(--soft); letter-spacing: .04em; }
 
 /* Detail dialog */
 .detail { width: min(880px, 100% - 32px); max-height: min(90vh, 100% - 32px); padding: 0; border: 1.5px solid var(--line2); background: var(--navy); color: var(--ink); }
@@ -260,7 +298,8 @@ html.motion .stages { align-content: center; }
   .focus { grid-column: 1 / -1; }
   .skills { grid-template-columns: 1fr 1fr; }
   .cards { grid-template-columns: 1fr; max-width: 680px; }
-  .s3d { grid-template-columns: 1fr; }
+  .s3d, .gait, .dwgs { grid-template-columns: 1fr; }
+  .gait-stage { border-right: 0; border-bottom: 1px solid var(--line); }
   .s3d-stage { border-right: 0; border-bottom: 1px solid var(--line); }
   .skill:nth-child(n) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .skill:nth-child(2n) { border-right: 0; }

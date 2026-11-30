@@ -1,5 +1,7 @@
 // Socket designs in 3D: four procedural transtibial sockets on a turntable (Babylon.js).
 // The info panel works without WebGL; Babylon loads from jsDelivr only when the section nears the viewport.
+import { babylon, whenNear } from "./babylon.js";
+
 const root = document.getElementById("sockets");
 if (root) {
   const DESIGNS = [
@@ -29,20 +31,7 @@ if (root) {
 
   const canvas = document.getElementById("socket-canvas");
   const note = root.querySelector(".s3d-note");
-  const load = () => new Promise((ok, bad) => {
-    const s = Object.assign(document.createElement("script"), {
-      src: "https://cdn.jsdelivr.net/npm/babylonjs@9.38.0/babylon.js",
-      integrity: "sha384-xHl5XALKyBW8iepMoCo98EPm07+t8ScqWHZQKQ4zvKGR0gRkL1NRQFzk70LLwKf+",
-      crossOrigin: "anonymous", onload: ok, onerror: bad,
-    });
-    document.head.append(s);
-  });
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    load().then(() => build(window.BABYLON)).catch((err) => { console.error(err); note.textContent = "3D view unavailable. The notes still apply."; });
-  }, { rootMargin: "400px" });
-  io.observe(root);
+  whenNear(root, () => babylon().then(build).catch((err) => { console.error(err); note.textContent = "3D view unavailable. The notes still apply."; }));
 
   function build(B) {
     const V = B.Vector3, C = B.Color3;
